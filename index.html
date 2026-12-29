@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites i like</title>
+<meta name="description" content="A grid of websites worth visiting.">
+<style>
+  :root{
+    --bg:#f6f6f4; --surface:#fff; --ink:#161616; --muted:#6b6b6b;
+    --line:#e3e3df; --radius:8px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#111; --surface:#1a1a1a; --ink:#f2f2f2; --muted:#9a9a9a; --line:#2c2c2c; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    max-width:1240px; margin:0 auto; padding:28px 24px 8px;
+    display:flex; align-items:baseline; gap:12px;
+  }
+  h1{font-size:20px; font-weight:600; margin:0; letter-spacing:-.01em}
+  .count{font-size:13px; color:var(--muted)}
+  main{
+    max-width:1240px; margin:0 auto; padding:16px 24px 48px;
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px;
+  }
+  @media (max-width:900px){ main{grid-template-columns:repeat(2, minmax(0,1fr))} }
+  @media (max-width:600px){ main{grid-template-columns:1fr} header{padding-top:20px} }
+  a.card{
+    display:block; background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden; text-decoration:none; color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  a.card:hover{border-color:var(--muted); transform:translateY(-1px)}
+  .thumb{
+    display:block; width:100%; aspect-ratio:16/10; object-fit:cover;
+    background:var(--line); border-bottom:1px solid var(--line);
+  }
+  .meta{padding:10px 12px 12px}
+  .name{font-size:14px; font-weight:600; margin:0 0 2px}
+  .desc{font-size:13px; color:var(--muted); margin:0 0 6px}
+  .domain{font-size:12px; color:var(--muted); opacity:.85}
+</style>
+</head>
+<body>
+<header>
+  <h1>Websites i like</h1>
+  <span class="count" id="count"></span>
+</header>
+<main id="grid">
+
+  <a class="card" href="https://pudding.cool/2026/02/happy-map/" target="_blank" rel="noopener">
+    <img class="thumb" src="assets/shots/happy-map.png" alt="Happy Map" width="1440" height="900" loading="lazy">
+    <div class="meta">
+      <p class="name">Happy Map</p>
+      <p class="desc">Mapping 100,000 moments of human happiness.</p>
+      <span class="domain">pudding.cool</span>
+    </div>
+  </a>
+
+  <a class="card" href="https://www.pewresearch.org/data-labs/2026/08/20/how-much-of-the-internet-is-written-with-ai/" target="_blank" rel="noopener">
+    <img class="thumb" src="assets/shots/ai-internet.png" alt="How Much of the Internet Is Written With AI?" width="1440" height="900" loading="lazy">
+    <div class="meta">
+      <p class="name">How Much of the Internet Is Written With AI?</p>
+      <p class="desc">A snapshot of 10,000 webpages collected in July 2026.</p>
+      <span class="domain">pewresearch.org</span>
+    </div>
+  </a>
+
+  <a class="card" href="https://eyes.nasa.gov/apps/solar-system/" target="_blank" rel="noopener">
+    <img class="thumb" src="assets/shots/solar-system.png" alt="Eyes on the Solar System" width="1440" height="900" loading="lazy">
+    <div class="meta">
+      <p class="name">Eyes on the Solar System</p>
+      <p class="desc">Real-time 3D model of the solar system.</p>
+      <span class="domain">eyes.nasa.gov</span>
+    </div>
+  </a>
+
+  <a class="card" href="https://scaleofuniverse.com/" target="_blank" rel="noopener">
+    <img class="thumb" src="assets/shots/scale-of-universe.png" alt="Scale of the Universe" width="1440" height="900" loading="lazy">
+    <div class="meta">
+      <p class="name">Scale of the Universe</p>
+      <p class="desc">Zoom from quantum foam to the observable universe.</p>
+      <span class="domain">scaleofuniverse.com</span>
+    </div>
+  </a>
+
+  <a class="card" href="https://earth.nullschool.net/" target="_blank" rel="noopener">
+    <img class="thumb" src="assets/shots/earth.png" alt="earth" width="1440" height="900" loading="lazy">
+    <div class="meta">
+      <p class="name">earth</p>
+      <p class="desc">Live global map of wind, weather, and ocean currents.</p>
+      <span class="domain">earth.nullschool.net</span>
+    </div>
+  </a>
+
+  <a class="card" href="https://radio.garden/" target="_blank" rel="noopener">
+    <img class="thumb" src="assets/shots/radio-garden.png" alt="Radio Garden" width="1440" height="900" loading="lazy">
+    <div class="meta">
+      <p class="name">Radio Garden</p>
+      <p class="desc">Spin a 3D globe and tune into live radio stations worldwide.</p>
+      <span class="domain">radio.garden</span>
+    </div>
+  </a>
+
+</main>
+<script>
+  document.getElementById('count').textContent = document.querySelectorAll('main .card').length + ' sites';
+</script>
+</body>
+</html>
